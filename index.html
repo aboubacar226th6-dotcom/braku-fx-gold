@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101820">
+<title>BRAKU FX GOLD</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f7;color:#17202a;font-family:Arial,sans-serif}
+header{background:#101820;color:white;padding:25px 20px}
+.logo{color:#e6b94f;font-size:25px;font-weight:bold}
+header p{color:#c5cbd1;font-size:13px}
+main{padding:16px;max-width:650px;margin:auto}
+.card{background:white;padding:19px;border-radius:15px;margin-bottom:16px;box-shadow:0 3px 12px #0000000d}
+h2{font-size:18px;margin-top:0}
+.gold{color:#b48625}
+.status{font-size:12px;color:#a66d12}
+input,select{width:100%;padding:14px;margin:8px 0 16px;border:1px solid #d8dce1;border-radius:9px;font-size:17px;background:white}
+label{font-size:13px;font-weight:bold}
+button{width:100%;padding:15px;border:0;border-radius:9px;background:#b48625;color:white;font-size:16px;font-weight:bold}
+.result{font-size:27px;font-weight:bold;color:#b48625;margin-top:12px}
+footer{text-align:center;padding:20px;color:#777;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">✦ BRAKU FX GOLD</div>
+<p>LE MARCHÉ DE L'OR AU BURKINA FASO</p>
+</header>
+
+<main>
+
+<div class="card">
+<h2>🌍 Cours international de l'or</h2>
+<div class="status">● Connexion au cours en direct à configurer</div>
+<p>Le flux international sera connecté dans une prochaine étape.</p>
+<p><b>Unité :</b> Once troy (31,1035 g)</p>
+</div>
+
+<div class="card">
+<h2>🇧🇫 Référence de l'or au Burkina Faso</h2>
+<label>Prix de référence du gramme 24K (FCFA)</label>
+<input id="reference" type="number" value="64000">
+<p class="status">Valeur de référence modifiable, non une cotation officielle.</p>
+</div>
+
+<div class="card">
+<h2>🧮 Calculatrice de l'or brut</h2>
+
+<label>Poids en grammes</label>
+<input id="weight" type="number" value="1" min="0" step="0.01">
+
+<label>Pureté / Carat</label>
+<select id="purity">
+<option value="23.8">23,80 K</option>
+<option value="23.5" selected>23,50 K</option>
+<option value="23">23 K</option>
+<option value="22">22 K</option>
+<option value="21">21 K</option>
+<option value="20">20 K</option>
+<option value="19">19 K</option>
+<option value="18">18 K</option>
+<option value="17">17 K</option>
+<option value="16">16 K</option>
+<option value="15">15 K</option>
+<option value="14">14 K</option>
+<option value="12">12 K</option>
+</select>
+
+<button onclick="calculate()">CALCULER LE PRIX</button>
+
+<div class="result" id="result">64 000 FCFA</div>
+<p id="detail">Valeur indicative pour 1 gramme à 24 carats.</p>
+</div>
+
+<div class="card">
+<h2>📊 Informations</h2>
+<p>• Suivi du marché international.</p>
+<p>• Cotation de l'or brut.</p>
+<p>• Calcul par gramme et par pureté.</p>
+<p>• Montants en francs CFA (XOF).</p>
+</div>
+
+</main>
+
+<footer>
+BRAKU FX GOLD © 2026<br>
+Référence indicative – Burkina Faso
+</footer>
+
+<script>
+function calculate(){
+ const price=Number(document.getElementById("reference").value);
+ const weight=Number(document.getElementById("weight").value);
+ const purity=Number(document.getElementById("purity").value);
+
+ if(price<=0 || weight<=0){
+  document.getElementById("result").textContent="Valeurs invalides";
+  return;
+ }
+
+ const gram=price*purity/24;
+ const total=gram*weight;
+
+ document.getElementById("result").textContent=
+ new Intl.NumberFormat("fr-FR").format(Math.round(total))+" FCFA";
+
+ document.getElementById("detail").textContent=
+ new Intl.NumberFormat("fr-FR").format(Math.round(gram))+
+ " FCFA par gramme × "+weight+" g";
+}
+calculate();
+</script>
+
+</body>
+</html>
